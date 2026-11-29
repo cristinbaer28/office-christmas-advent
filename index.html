@@ -1,165 +1,84 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#123b2e">
-<title>Santa's Office Adventure</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#123d32">
+<title>Christmas Song Trivia Challenge</title>
 <style>
-:root{--pine:#123b2e;--pine2:#1e5942;--red:#c83d43;--gold:#f5c85c;--cream:#fff8e9;--ink:#18372c}
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;padding:20px;display:grid;place-items:center;color:var(--cream);
-font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:
-radial-gradient(circle at 8% 12%,#e76d5e 0 3px,transparent 4px),
-radial-gradient(circle at 85% 22%,#f5c85c 0 4px,transparent 5px),
-radial-gradient(circle at 20% 85%,#f5c85c 0 3px,transparent 4px),
-linear-gradient(145deg,#0d3026,#1c6248)}
-.card{width:min(100%,560px);padding:26px 22px 24px;text-align:center;border:3px solid var(--gold);
-border-radius:28px;background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,.04));
-box-shadow:0 20px 55px #061b1599;position:relative;overflow:hidden}
-.card:before,.card:after{content:"✦";position:absolute;color:var(--gold);font-size:25px;opacity:.8}
-.card:before{top:14px;left:18px}.card:after{top:14px;right:18px}
-.kicker{font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
-.emoji{font-size:42px;margin:12px 0 4px}
-h1{font-size:clamp(30px,8vw,44px);line-height:1.04;margin:10px 0 12px}
-p{line-height:1.55;color:#fff0d2;margin:8px auto 18px;max-width:440px}
-.pill{display:inline-block;background:var(--gold);color:var(--ink);font-weight:900;font-size:11px;
-padding:7px 12px;border-radius:999px;letter-spacing:.07em;text-transform:uppercase}
-.song{font-size:19px;font-weight:750;margin:16px 0 18px}
-.controls{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin:16px 0}
-button{border:0;border-radius:999px;padding:12px 17px;font-weight:800;font-size:13px;cursor:pointer}
-button:focus-visible{outline:3px solid white;outline-offset:3px}
-.primary{background:var(--gold);color:var(--ink);box-shadow:0 4px 0 #b38a32}
-.secondary{background:#ffffff20;color:white;border:1px solid #ffffff70}
-.stop-picker{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin:20px auto 12px;max-width:420px}
-.stop-picker button{padding:10px 4px;border-radius:13px;background:#ffffff1c;color:white;border:1px solid #ffffff55}
-.stop-picker button.current{background:var(--gold);color:var(--ink);border-color:var(--gold)}
-.stop-picker button.visited{border-color:#80d9a5}
-.progress{height:7px;border-radius:9px;background:#ffffff28;overflow:hidden;margin:18px 0 8px}
-.progress>span{display:block;height:100%;background:var(--gold);width:0;transition:width .2s}
-.hint{min-height:20px;font-size:12px;color:#ffe6ad;margin-top:12px}
-.small{font-size:11px;color:#ffffffa8}
-#celebration{padding:12px 0}
-.garland{font-size:24px;letter-spacing:8px;color:var(--gold);margin:12px 0}
-[hidden]{display:none!important}
-@media(max-width:380px){.stop-picker{gap:5px}.stop-picker button{font-size:12px;padding:9px 2px}}
+:root{--green:#123d32;--green2:#205744;--red:#b93235;--gold:#e8bd55;--cream:#fff8eb;--ink:#26352e;--muted:#65736c;--white:#fff;--shadow:0 12px 32px rgba(20,48,37,.13}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#eaf4e9 0,#f7f3e9 46%,#f0e8d8 100%);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--ink);min-height:100vh}
+header{background:var(--green);color:white;padding:26px 18px 30px;text-align:center;position:relative;overflow:hidden}header:before,header:after{content:"✦  ❄  ✦  ❄  ✦";position:absolute;color:#ffffff25;font-size:28px;letter-spacing:12px;top:15px;white-space:nowrap}header:before{left:-5px}header:after{right:-5px;top:auto;bottom:12px}header h1{font-family:Georgia,serif;margin:0;font-size:clamp(1.8rem,5vw,3rem);letter-spacing:.02em}header p{margin:9px 0 0;color:#e9f3e9;font-size:1rem}.wrap{max-width:1000px;margin:0 auto;padding:20px 15px 40px}
+.progress-wrap{display:flex;justify-content:space-between;gap:12px;align-items:center;margin:0 0 10px;font-size:.92rem;color:var(--green);font-weight:700}.progress-track{height:9px;background:#d8e4d8;border-radius:99px;overflow:hidden;margin-bottom:20px}.progress-fill{height:100%;width:0;background:var(--gold);transition:width .25s ease}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 275px;gap:18px;align-items:start}.panel{background:#fff;border-radius:20px;box-shadow:var(--shadow);overflow:hidden}.game-card{padding:clamp(18px,4vw,32px)}.location-pill{display:inline-flex;align-items:center;gap:7px;background:#edf5ed;color:var(--green);padding:7px 12px;border-radius:999px;font-weight:800;font-size:.83rem;letter-spacing:.04em}.question-title{font-family:Georgia,serif;font-size:clamp(1.4rem,3vw,2rem);color:var(--green);margin:16px 0 8px}.clue-label{color:var(--red);font-size:.76rem;letter-spacing:.14em;font-weight:900;margin:16px 0 6px}.clue{font-size:1.12rem;line-height:1.6;margin:0 0 22px}.answers{display:grid;gap:10px}.answer{width:100%;display:flex;gap:12px;align-items:center;text-align:left;padding:13px 15px;border:2px solid #e3e9e1;background:#fff;border-radius:13px;font:inherit;font-weight:650;color:var(--ink);cursor:pointer;transition:.16s}.answer:hover:not(:disabled){border-color:var(--green2);background:#f3f8f2;transform:translateY(-1px)}.answer .letter{flex:0 0 32px;width:32px;height:32px;border-radius:50%;background:#edf3ed;display:grid;place-items:center;font-weight:800;color:var(--green)}.answer:disabled{cursor:default;opacity:1}.answer.correct{border-color:#32935e;background:#edf9f0}.answer.correct .letter{background:#32935e;color:white}.answer.wrong{border-color:#d35c5c;background:#fff1f0}.answer.wrong .letter{background:#d35c5c;color:white}
+.feedback{margin-top:18px;border-radius:15px;padding:17px;display:none}.feedback.show{display:block;animation:pop .22s ease}.feedback.bad{background:#fff1f0;border:1px solid #f1c7c3;color:#7f2d2b}.feedback.good{background:#fff7df;border:1px solid #eed18a;color:#6a4b08;text-align:center}.feedback h3{margin:0 0 7px;font-size:1.3rem}.revealed-song{font-family:Georgia,serif;font-weight:800;font-size:clamp(1.25rem,3vw,1.75rem);margin:8px 0;color:#17563c}.feedback p{margin:5px 0;line-height:1.5}.next-btn,.main-btn{border:0;background:var(--green);color:#fff;font-weight:800;padding:12px 17px;border-radius:12px;cursor:pointer;font-size:1rem;margin-top:12px}.next-btn:hover,.main-btn:hover{background:var(--green2)}.nav-card{padding:17px}.nav-card h2{margin:0 0 10px;color:var(--green);font-size:1.1rem}.nav-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}.nav-btn{border:1px solid #dce5dc;background:#f8fbf7;color:var(--green);font-weight:800;border-radius:9px;min-height:40px;cursor:pointer}.nav-btn:hover{border-color:var(--green2)}.nav-btn.active{background:var(--green);color:white;border-color:var(--green)}.nav-btn.done{background:#e3f3e6;border-color:#9cc5a6;color:#246640}.nav-btn.done.active{background:var(--green);color:#fff}.nav-help{font-size:.82rem;color:var(--muted);line-height:1.45;margin:12px 0 0}.reset{border:0;background:none;color:#7a5148;text-decoration:underline;cursor:pointer;padding:10px 2px;font-size:.9rem}.finale{display:none;text-align:center;padding:28px 20px}.finale.show{display:block}.finale h2{font-family:Georgia,serif;font-size:clamp(1.8rem,5vw,2.6rem);color:var(--green)}.finale .big-emoji{font-size:3.5rem;animation:bounce 1s infinite alternate}.finale p{line-height:1.6}.footer-note{text-align:center;color:#64746b;font-size:.82rem;margin:22px 0 0}
+@keyframes pop{from{transform:scale(.96);opacity:.3}to{transform:scale(1);opacity:1}}@keyframes bounce{from{transform:translateY(0)}to{transform:translateY(-9px)}}.confetti{font-size:1.6rem;letter-spacing:6px;animation:pop .3s ease}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.nav-card{order:2}.game-card{order:1}.nav-grid{grid-template-columns:repeat(6,1fr)}header{padding:23px 12px 27px}}
 </style>
 </head>
 <body>
-<main class="card">
-  <section id="adventure">
-    <div class="kicker">Santa's Office Adventure</div>
-    <div class="emoji" id="emoji">🎄🎁</div>
-    <div class="pill" id="areaLabel">Stop 1 of 12</div>
-    <h1 id="screenTitle">Let the Christmas fun begin!</h1>
-    <p id="screenText">Explore the decorated office, choose any stop, and enjoy a Christmas song at every area.</p>
-    <div class="song" id="songTitle">🎵 Jingle Bells</div>
-    <div class="controls">
-      <button class="secondary" id="playBtn" type="button">▶ Start the music</button>
-      <button class="primary" id="nextBtn" type="button">Next stop →</button>
-    </div>
-    <div class="small">Or jump straight to any decorated area:</div>
-    <div class="stop-picker" id="stopPicker" aria-label="Choose an office area"></div>
-    <div class="progress"><span id="progressBar"></span></div>
-    <div class="hint" id="hint" aria-live="polite">Tap Start the music once. Music will then start as you move between stops.</div>
-  </section>
-  <section id="celebration" hidden>
-    <div class="garland">✦ ✧ ✦ ✧ ✦</div>
-    <div class="emoji">🎅🎄🎉</div>
-    <div class="pill">You did it!</div>
-    <h1>Merry Christmas!</h1>
-    <p>You've explored all twelve festive office stops. We hope your day is full of laughter, music, and a little Christmas magic!</p>
-    <div class="garland">🎁 ❄️ ⭐ ❄️ 🎁</div>
-    <button class="primary" id="restartBtn" type="button">Start the adventure again ↻</button>
-  </section>
-  <div class="small" style="margin-top:20px;letter-spacing:.12em">12 STOPS · ONE VERY MERRY OFFICE</div>
+<header><h1>🎄 Christmas Song Trivia 🎄</h1><p>Visit every location, solve the clues, and unlock the Christmas songs!</p></header>
+<main class="wrap">
+  <div class="progress-wrap"><span id="progressText">0 of 25 locations solved</span><span id="progressPct">0%</span></div>
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  <div class="layout" id="gameLayout">
+    <section class="panel game-card" aria-live="polite">
+      <div class="location-pill" id="locationPill">🎁 LOCATION 1 OF 25</div>
+      <h2 class="question-title">Guess That Christmas Song!</h2>
+      <div class="clue-label">YOUR CLUE</div>
+      <p class="clue" id="clueText"></p>
+      <div class="answers" id="answers"></div>
+      <div class="feedback bad" id="wrongFeedback"><h3>🤔 Not quite!</h3><p>That's not the song Santa is looking for. Give it another guess!</p></div>
+      <div class="feedback good" id="correctFeedback"><div class="confetti">🎉 ✨ 🎊 ✨ 🎉</div><h3>YOU GOT IT!</h3><p>The song is…</p><div class="revealed-song" id="revealedSong"></div><p id="successMessage">You're on the nice list! 🎅</p><button class="next-btn" id="nextBtn">Next Location →</button></div>
+    </section>
+    <aside class="panel nav-card"><h2>🎄 Your Locations</h2><div class="nav-grid" id="navGrid"></div><p class="nav-help">Tap any number to visit that location. Green numbers are solved!</p><button class="reset" id="resetBtn">↻ Reset game progress</button></aside>
+  </div>
+  <section class="panel finale" id="finale"><div class="big-emoji">🎉🎄🎅🎁</div><h2>You Did It!</h2><p>You solved all 25 Christmas song challenges!<br>Santa is impressed with your holiday knowledge!</p><p class="confetti">❄️ ✨ 🎁 ✨ ❄️</p><button class="main-btn" id="playAgainBtn">Play Again</button></section>
+  <p class="footer-note">A little holiday trivia, a lot of Christmas cheer. ✨</p>
 </main>
-<audio id="player" preload="none"></audio>
 <script>
-// EDIT THE 12 ITEMS BELOW. Add matching MP3 files to the audio folder.
-const stops = [
- {area:"Area 1",title:"Jingle All the Way!",message:"Your Christmas adventure starts here. Find the decorations and turn up the cheer!",song:"Jingle Bells",file:"audio/tunetank-jingle-bells-348911.mp3",emoji:"🔔"},
- {area:"Area 2",title:"Have a Holly Jolly Christmas!",message:"A little sparkle, a little holly, and another festive tune. Enjoy this stop!",song:"A Holly Jolly Christmas",file:"audio/02.mp3",emoji:"🌿"},
- {area:"Area 3",title:"Let It Snow!",message:"Baby, it's warm outside—but this area is bringing the winter wonderland!",song:"Let It Snow",file:"audio/03.mp3",emoji:"❄️"},
- {area:"Area 4",title:"Rockin' Around the Office!",message:"Take a look around and get into the Christmas groove.",song:"Rockin' Around the Christmas Tree",file:"audio/04.mp3",emoji:"🎸"},
- {area:"Area 5",title:"Winter Wonderland",message:"A little winter magic is waiting for you at this decorated destination.",song:"Winter Wonderland",file:"audio/05.mp3",emoji:"⛄"},
- {area:"Area 6",title:"Halfway to Holiday Cheer!",message:"You're halfway through the adventure. Keep spreading that Christmas cheer!",song:"It's Beginning to Look a Lot Like Christmas",file:"audio/06.mp3",emoji:"🎀"},
- {area:"Area 7",title:"Santa Baby!",message:"Santa's making a list—and this stop is definitely on it!",song:"Santa Baby",file:"audio/07.mp3",emoji:"🎅"},
- {area:"Area 8",title:"Feliz Navidad!",message:"Sending festive cheer from this office corner to everyone!",song:"Feliz Navidad",file:"audio/08.mp3",emoji:"🎊"},
- {area:"Area 9",title:"A Merry Little Christmas",message:"Pause for a moment, enjoy the decorations, and soak up the season.",song:"Have Yourself a Merry Little Christmas",file:"audio/09.mp3",emoji:"🕯️"},
- {area:"Area 10",title:"The Most Wonderful Time!",message:"Only a couple of stops left. The Christmas countdown is almost complete!",song:"It's the Most Wonderful Time of the Year",file:"audio/10.mp3",emoji:"✨"},
- {area:"Area 11",title:"All I Want for Christmas...",message:"You're nearly at the grand finale. One more festive stop after this!",song:"All I Want for Christmas Is You",file:"audio/11.mp3",emoji:"💝"},
- {area:"Area 12",title:"The Final Festive Stop!",message:"You've reached the last decorated area. Finish your adventure in style!",song:"We Wish You a Merry Christmas",file:"audio/12.mp3",emoji:"🎁"}
+const challenges = [
+ {song:"All I Want for Christmas Is You", clue:"This pop holiday hit features a singer who desperately wants just one thing for Christmas—and it isn't wrapped under the tree.", choices:["Santa Baby","Last Christmas","Christmas Tree Farm"], correct:"All I Want for Christmas Is You"},
+ {song:"Silent Night", clue:"This beloved carol describes a peaceful, holy evening and the birth of a child in Bethlehem.", choices:["Joy to the World","White Christmas","The Christmas Song"], correct:"Silent Night"},
+ {song:"The Christmas Song", clue:"The opening image of this classic makes you think of roasting chestnuts and a cozy fire on a cold winter evening.", choices:["Let It Snow","Blue Christmas","Christmas Time Is Here"], correct:"The Christmas Song"},
+ {song:"Jingle Bells", clue:"This song takes us on a ride in a one-horse open sleigh, with plenty of laughter and bells along the way.", choices:["Rudolph the Red-Nosed Reindeer","Sleigh Ride","Feliz Navidad"], correct:"Jingle Bells"},
+ {song:"Santa Baby", clue:"The singer is sweet-talking a certain jolly gift-giver and requesting some very luxurious presents.", choices:["Hard Candy Christmas","Candy Cane Lane","I Saw Mommy Kissing Santa Claus"], correct:"Santa Baby"},
+ {song:"Christmas Time Is Here / Charlie Brown Christmas", clue:"This song is associated with a beloved animated special featuring a round-headed boy, a little tree, and his beagle.", choices:["You're a Mean One, Mr. Grinch","The Christmas Song","White Christmas"], correct:"Christmas Time Is Here / Charlie Brown Christmas"},
+ {song:"Feliz Navidad", clue:"This holiday song mixes English and Spanish and sends warm wishes for a merry Christmas and a happy new year.", choices:["Aires de Navidad","Mele Kalikimaka","Joy to the World"], correct:"Feliz Navidad"},
+ {song:"This Christmas", clue:"This soulful holiday song talks about the magic of the season, with mistletoe, good times, and love in the air.", choices:["Christmas Tree Farm","Last Christmas","Do They Know It's Christmas?"], correct:"This Christmas"},
+ {song:"Joy to the World", clue:"This traditional carol is a joyful proclamation welcoming the arrival of the King and celebrating the whole world.", choices:["Silent Night","White Christmas","The Christmas Song"], correct:"Joy to the World"},
+ {song:"I Saw Mommy Kissing Santa Claus", clue:"A young observer discovers a surprising holiday scene involving their mother and someone dressed in a red suit.", choices:["Santa Baby","Rudolph the Red-Nosed Reindeer","You're a Mean One, Mr. Grinch"], correct:"I Saw Mommy Kissing Santa Claus"},
+ {song:"Rudolph the Red-Nosed Reindeer", clue:"One of Santa's reindeer was teased for being different until his unusual feature became the reason he saved Christmas.", choices:["Jingle Bells","Frosty the Snowman","Santa Baby"], correct:"Rudolph the Red-Nosed Reindeer"},
+ {song:"Aires de Navidad", clue:"This Spanish-language title evokes the festive sounds, rhythms, and spirit of Christmas celebrations.", choices:["Feliz Navidad","Mele Kalikimaka","The Christmas Song"], correct:"Aires de Navidad"},
+ {song:"Do They Know It's Christmas?", clue:"This charity song brought together a group of famous British and Irish musicians in the 1980s to raise money for famine relief in Africa.", choices:["Last Christmas","This Christmas","Funky, Funky X-mas"], correct:"Do They Know It's Christmas?"},
+ {song:"Blue Christmas", clue:"The singer is feeling anything but cheerful because Christmas without the person he loves makes the season feel sad and lonely.", choices:["White Christmas","Hard Candy Christmas","Silent Night"], correct:"Blue Christmas"},
+ {song:"Candy Cane Lane", clue:"This modern holiday song invites you to a magical, candy-themed Christmas destination full of festive sights.", choices:["Santa Baby","Christmas Tree Farm","Jingle Bells"], correct:"Candy Cane Lane"},
+ {song:"Mele Kalikimaka", clue:"This song delivers Christmas greetings from a tropical island paradise, where palm trees replace snowy landscapes.", choices:["Feliz Navidad","Let It Snow","Aires de Navidad"], correct:"Mele Kalikimaka"},
+ {song:"Hard Candy Christmas", clue:"Despite the holiday being difficult, the singer tries to stay strong and make the best of things. The title sounds sweet, but the emotions are bittersweet.", choices:["Santa Baby","Candy Cane Lane","This Christmas"], correct:"Hard Candy Christmas"},
+ {song:"You're a Mean One, Mr. Grinch", clue:"This song describes a certain green Christmas character as downright awful, nasty, and not exactly welcome at holiday celebrations.", choices:["Rudolph the Red-Nosed Reindeer","Christmas Time Is Here","Funky, Funky X-mas"], correct:"You're a Mean One, Mr. Grinch"},
+ {song:"Christmas Tree Farm", clue:"This song recalls a happy, romantic Christmas setting surrounded by trees, snow, and childhood holiday memories.", choices:["White Christmas","Let It Snow","Candy Cane Lane"], correct:"Christmas Tree Farm"},
+ {song:"Let It Snow", clue:"Outside the weather is frightful, but staying inside with someone special makes the storm feel wonderful.", choices:["Blue Christmas","Silent Night","White Christmas"], correct:"Let It Snow"},
+ {song:"Last Christmas", clue:"Someone gave their heart to the wrong person last year and is determined to be more careful this holiday season.", choices:["All I Want for Christmas Is You","This Christmas","Do They Know It's Christmas?"], correct:"Last Christmas"},
+ {song:"12 Days of Christmas", clue:"This song counts a series of increasingly ridiculous gifts from a true love, starting with a bird in a pear tree.", choices:["Jingle Bells","Joy to the World","Christmas Time Is Here"], correct:"12 Days of Christmas"},
+ {song:"The Chanukah Song", clue:"This humorous holiday song celebrates Hanukkah by listing celebrities who share the Jewish faith.", choices:["Feliz Navidad","Do They Know It's Christmas?","Funky, Funky X-mas"], correct:"The Chanukah Song"},
+ {song:"Funky, Funky X-mas", clue:"This holiday track has a playful, groove-filled title that sounds more like a dance party than a quiet night by the fireplace.", choices:["Christmas Time Is Here","The Christmas Song","Silent Night"], correct:"Funky, Funky X-mas"},
+ {song:"White Christmas", clue:"The singer dreams of a holiday filled with snow, old-fashioned Christmas scenery, and nostalgic memories.", choices:["Let It Snow","Blue Christmas","Christmas Tree Farm"], correct:"White Christmas"}
 ];
-
-let current=0;
-let musicStarted=false;
-const visited=new Set();
-const player=document.getElementById("player");
-const picker=document.getElementById("stopPicker");
-const hint=document.getElementById("hint");
-const playBtn=document.getElementById("playBtn");
-const adventure=document.getElementById("adventure");
-const celebration=document.getElementById("celebration");
-
-stops.forEach((stop,i)=>{
- const b=document.createElement("button");
- b.type="button"; b.textContent=i+1; b.setAttribute("aria-label",`Go to ${stop.area}`);
- b.addEventListener("click",()=>showStop(i,true));
- picker.appendChild(b);
-});
-
-async function playCurrent(){
- const stop=stops[current];
- player.src=stop.file;
- try{
-   await player.play();
-   musicStarted=true;
-   playBtn.textContent="Ⅱ Pause music";
-   hint.textContent="Music is playing. Choose any stop or tap Next!";
- }catch(e){
-   hint.textContent="Tap Start the music to play this song. Check that its MP3 is in the audio folder.";
- }
-}
-function updatePicker(){
- [...picker.children].forEach((b,i)=>{
-   b.className=(i===current?"current ":"")+(visited.has(i)?"visited":"");
-   b.setAttribute("aria-current",i===current?"step":"false");
- });
- document.getElementById("progressBar").style.width=(visited.size/stops.length*100)+"%";
-}
-function showStop(i,autoPlay){
- current=i;
- const s=stops[current];
- visited.add(current);
- document.getElementById("areaLabel").textContent=`${s.area} · ${current+1} of 12`;
- document.getElementById("emoji").textContent=s.emoji;
- document.getElementById("screenTitle").textContent=s.title;
- document.getElementById("screenText").textContent=s.message;
- document.getElementById("songTitle").textContent="🎵 "+s.song;
- document.getElementById("nextBtn").textContent=current===11?"Finish adventure 🎉":"Next stop →";
- player.pause();
- playBtn.textContent=musicStarted?"▶ Play music":"▶ Start the music";
- updatePicker();
- if(autoPlay && musicStarted) playCurrent();
- else hint.textContent=musicStarted?"Choose Play music or move to another stop.":"Tap Start the music once. It will play automatically as you move between stops.";
-}
-playBtn.addEventListener("click",()=>{
- if(!player.paused){player.pause();playBtn.textContent="▶ Play music";hint.textContent="Music paused.";return;}
- musicStarted=true;playCurrent();
-});
-document.getElementById("nextBtn").addEventListener("click",()=>{
- if(current===11){showCelebration();return;}
- showStop(current+1,true);
-});
-player.addEventListener("ended",()=>{playBtn.textContent="▶ Play music";hint.textContent="Song finished. Explore another stop whenever you're ready!";});
-function showCelebration(){
- player.pause();adventure.hidden=true;celebration.hidden=false;
-}
-document.getElementById("restartBtn").addEventListener("click",()=>{
- celebration.hidden=true;adventure.hidden=false;visited.clear();musicStarted=false;showStop(0,false);
-});
-showStop(0,false);
+const STORAGE_KEY='officeChristmasTriviaSolved_v1';
+let current=0, solved=new Set();
+try{solved=new Set(JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]'))}catch(e){solved=new Set()}
+const clueText=document.getElementById('clueText'), answers=document.getElementById('answers'), locationPill=document.getElementById('locationPill'), navGrid=document.getElementById('navGrid'), wrongFeedback=document.getElementById('wrongFeedback'), correctFeedback=document.getElementById('correctFeedback'), revealedSong=document.getElementById('revealedSong'), progressText=document.getElementById('progressText'), progressPct=document.getElementById('progressPct'), progressFill=document.getElementById('progressFill'), nextBtn=document.getElementById('nextBtn');
+function shuffled(a){return [...a].sort(()=>Math.random()-.5)}
+function persist(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify([...solved]))}catch(e){}}
+function renderNav(){navGrid.innerHTML='';challenges.forEach((c,i)=>{const b=document.createElement('button');b.className='nav-btn'+(solved.has(i)?' done':'')+(current===i?' active':'');b.textContent=i+1;b.title=solved.has(i)?'Solved':'Location '+(i+1);b.setAttribute('aria-label',`Location ${i+1}${solved.has(i)?', solved':''}`);b.onclick=()=>{current=i;render()};navGrid.appendChild(b)});let count=solved.size,p=Math.round(count/challenges.length*100);progressText.textContent=`${count} of ${challenges.length} locations solved`;progressPct.textContent=p+'%';progressFill.style.width=p+'%'}
+function render(){const c=challenges[current];locationPill.textContent=`🎁 LOCATION ${current+1} OF ${challenges.length}`;clueText.textContent=c.clue;wrongFeedback.classList.remove('show');correctFeedback.classList.remove('show');answers.innerHTML='';let opts=shuffled([c.correct,...c.choices]);opts.forEach((opt,i)=>{const btn=document.createElement('button');btn.className='answer';btn.innerHTML=`<span class="letter">${String.fromCharCode(65+i)}</span><span>${escapeHtml(opt)}</span>`;btn.onclick=()=>checkAnswer(opt,btn);answers.appendChild(btn)});if(solved.has(current)){revealSolved()}renderNav();document.getElementById('gameLayout').style.display='grid';document.getElementById('finale').classList.remove('show')}
+function checkAnswer(option,button){if(option===challenges[current].correct){solved.add(current);persist();revealSolved();renderNav();answers.querySelectorAll('button').forEach(b=>{b.disabled=true;if(b===button)b.classList.add('correct')});wrongFeedback.classList.remove('show')}else{button.classList.add('wrong');button.disabled=true;wrongFeedback.classList.add('show');setTimeout(()=>button.classList.remove('wrong'),850)}}
+function revealSolved(){revealedSong.textContent=challenges[current].song;correctFeedback.classList.add('show');wrongFeedback.classList.remove('show');answers.querySelectorAll('button').forEach(b=>{b.disabled=true;if(b.textContent.slice(1).trim()===challenges[current].correct)b.classList.add('correct')});nextBtn.textContent=solved.size===challenges.length?'See Your Finale 🎉':(current===challenges.length-1?'Find an Unsolved Location →':'Next Location →')}
+function escapeHtml(s){return s.replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]))}
+nextBtn.onclick=()=>{if(solved.size===challenges.length){document.getElementById('gameLayout').style.display='none';document.getElementById('finale').classList.add('show')}else{let next=current+1;while(next<challenges.length&&solved.has(next))next++;if(next>=challenges.length)next=challenges.findIndex((_,i)=>!solved.has(i));if(next>=0){current=next;render()}}};
+document.getElementById('resetBtn').onclick=()=>{if(confirm('Reset all solved locations on this device?')){solved.clear();persist();current=0;render()}};
+document.getElementById('playAgainBtn').onclick=()=>{solved.clear();persist();current=0;render()};
+render();
 </script>
 </body>
 </html>
