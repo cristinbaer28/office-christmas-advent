@@ -1,117 +1,705 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#123d32">
-<title>HR Holiday Harmonies Trivia</title>
-<style>
-:root{--green:#123d32;--green2:#205744;--red:#b93235;--gold:#e8bd55;--cream:#fff8eb;--ink:#26352e;--muted:#65736c;--white:#fff;--shadow:0 12px 32px rgba(20,48,37,.13)}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#eaf4e9 0,#f7f3e9 46%,#f0e8d8 100%);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--ink);min-height:100vh}
-header{background:var(--green);color:white;padding:26px 18px 30px;text-align:center;position:relative;overflow:hidden}header:before,header:after{content:"✦  ❄  ✦  ❄  ✦";position:absolute;color:#ffffff25;font-size:28px;letter-spacing:12px;top:15px;white-space:nowrap}header:before{left:-5px}header:after{right:-5px;top:auto;bottom:12px}header h1{font-family:Georgia,serif;margin:0;font-size:clamp(1.8rem,5vw,3rem);letter-spacing:.02em}header p{margin:9px 0 0;color:#e9f3e9;font-size:1rem}.wrap{max-width:1000px;margin:0 auto;padding:20px 15px 40px}
-.progress-wrap{display:flex;justify-content:space-between;gap:12px;align-items:center;margin:0 0 10px;font-size:.92rem;color:var(--green);font-weight:700}.progress-track{height:9px;background:#d8e4d8;border-radius:99px;overflow:hidden;margin-bottom:20px}.progress-fill{height:100%;width:0;background:var(--gold);transition:width .25s ease}
-.layout{display:grid;grid-template-columns:minmax(0,1fr) 275px;gap:18px;align-items:start}.panel{background:#fff;border-radius:20px;box-shadow:var(--shadow);overflow:hidden}.game-card{padding:clamp(18px,4vw,32px)}.location-pill{display:inline-flex;align-items:center;gap:7px;background:#edf5ed;color:var(--green);padding:7px 12px;border-radius:999px;font-weight:800;font-size:.83rem;letter-spacing:.04em}.question-title{font-family:Georgia,serif;font-size:clamp(1.4rem,3vw,2rem);color:var(--green);margin:16px 0 8px}.clue-label{color:var(--red);font-size:.76rem;letter-spacing:.14em;font-weight:900;margin:16px 0 6px}.clue{font-size:1.12rem;line-height:1.6;margin:0 0 22px}.answers{display:grid;gap:10px}.answer{width:100%;display:flex;gap:12px;align-items:center;text-align:left;padding:13px 15px;border:2px solid #e3e9e1;background:#fff;border-radius:13px;font:inherit;font-weight:650;color:var(--ink);cursor:pointer;transition:.16s}.answer:hover:not(:disabled){border-color:var(--green2);background:#f3f8f2;transform:translateY(-1px)}.answer .letter{flex:0 0 32px;width:32px;height:32px;border-radius:50%;background:#edf3ed;display:grid;place-items:center;font-weight:800;color:var(--green)}.answer:disabled{cursor:default;opacity:1}.answer.correct{border-color:#32935e;background:#edf9f0}.answer.correct .letter{background:#32935e;color:white}.answer.wrong{border-color:#d35c5c;background:#fff1f0}.answer.wrong .letter{background:#d35c5c;color:white}
-.feedback{margin-top:18px;border-radius:15px;padding:17px;display:none}.feedback.show{display:block;animation:pop .22s ease}.feedback.bad{background:#fff1f0;border:1px solid #f1c7c3;color:#7f2d2b}.feedback.good{background:#fff7df;border:1px solid #eed18a;color:#6a4b08;text-align:center}.feedback h3{margin:0 0 7px;font-size:1.3rem}.revealed-song{font-family:Georgia,serif;font-weight:800;font-size:clamp(1.25rem,3vw,1.75rem);margin:8px 0;color:#17563c}.feedback p{margin:5px 0;line-height:1.5}.next-btn,.main-btn,.playlist-btn{border:0;background:var(--green);color:#fff;font-weight:800;padding:12px 17px;border-radius:12px;cursor:pointer;font-size:1rem;margin-top:12px}.next-btn:hover,.main-btn:hover,.playlist-btn:hover{background:var(--green2)}.nav-card{padding:17px}.nav-card h2{margin:0 0 10px;color:var(--green);font-size:1.1rem}.nav-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}.nav-btn{border:1px solid #dce5dc;background:#f8fbf7;color:var(--green);font-weight:800;border-radius:9px;min-height:40px;cursor:pointer}.nav-btn:hover{border-color:var(--green2)}.nav-btn.active{background:var(--green);color:white;border-color:var(--green)}.nav-btn.done{background:#e3f3e6;border-color:#9cc5a6;color:#246640}.nav-btn.done.active{background:var(--green);color:#fff}.nav-btn.bonus{border-style:dashed;border-color:#bd963e}.nav-help{font-size:.82rem;color:var(--muted);line-height:1.45;margin:12px 0 0}.reset{border:0;background:none;color:#7a5148;text-decoration:underline;cursor:pointer;padding:10px 2px;font-size:.9rem}.finale{display:none;text-align:center;padding:28px 20px}.finale.show{display:block}.finale h2{font-family:Georgia,serif;font-size:clamp(1.8rem,5vw,2.6rem);color:var(--green)}.finale .big-emoji{font-size:3.5rem;animation:bounce 1s infinite alternate}.finale p{line-height:1.6}.playlist-area{background:#f3f8f2;border:1px solid #d6e6d6;border-radius:16px;padding:16px;margin:16px auto;max-width:560px}.playlist-area .playlist-btn{display:inline-block;text-decoration:none}.playlist-long{font-size:.82rem;overflow-wrap:anywhere;margin-top:10px}.playlist-long a{color:var(--green2)}.footer-note{text-align:center;color:#64746b;font-size:.82rem;margin:22px 0 0}
-@keyframes pop{from{transform:scale(.96);opacity:.3}to{transform:scale(1);opacity:1}}@keyframes bounce{from{transform:translateY(0)}to{transform:translateY(-9px)}}.confetti{font-size:1.6rem;letter-spacing:6px;animation:pop .3s ease}
-@media(max-width:760px){.layout{grid-template-columns:1fr}.nav-card{order:2}.game-card{order:1}.nav-grid{grid-template-columns:repeat(6,1fr)}header{padding:23px 12px 27px}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#123d32">
+  <title>HR Holiday Harmonies Trivia</title>
+  <style>
+    :root {
+      --green: #123d32;
+      --green2: #205744;
+      --red: #b93235;
+      --gold: #e8bd55;
+      --cream: #fff8eb;
+      --ink: #26352e;
+      --muted: #65736c;
+      --white: #fff;
+      --shadow: 0 12px 32px rgba(20, 48, 37, .13)
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    body {
+      margin: 0;
+      background: radial-gradient(circle at top, #eaf4e9 0, #f7f3e9 46%, #f0e8d8 100%);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color: var(--ink);
+      min-height: 100vh
+    }
+
+    header {
+      background: var(--green);
+      color: white;
+      padding: 26px 18px 30px;
+      text-align: center;
+      position: relative;
+      overflow: hidden
+    }
+
+    header:before,
+    header:after {
+      content: "✦  ❄  ✦  ❄  ✦";
+      position: absolute;
+      color: #ffffff25;
+      font-size: 28px;
+      letter-spacing: 12px;
+      top: 15px;
+      white-space: nowrap
+    }
+
+    header:before {
+      left: -5px
+    }
+
+    header:after {
+      right: -5px;
+      top: auto;
+      bottom: 12px
+    }
+
+    header h1 {
+      font-family: Georgia, serif;
+      margin: 0;
+      font-size: clamp(1.8rem, 5vw, 3rem);
+      letter-spacing: .02em
+    }
+
+    header p {
+      margin: 9px 0 0;
+      color: #e9f3e9;
+      font-size: 1rem
+    }
+
+    .wrap {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 20px 15px 40px
+    }
+
+    .progress-wrap {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      margin: 0 0 10px;
+      font-size: .92rem;
+      color: var(--green);
+      font-weight: 700
+    }
+
+    .progress-track {
+      height: 9px;
+      background: #d8e4d8;
+      border-radius: 99px;
+      overflow: hidden;
+      margin-bottom: 20px
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0;
+      background: var(--gold);
+      transition: width .25s ease
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 275px;
+      gap: 18px;
+      align-items: start
+    }
+
+    .panel {
+      background: #fff;
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      overflow: hidden
+    }
+
+    .game-card {
+      padding: clamp(18px, 4vw, 32px)
+    }
+
+    .location-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: #edf5ed;
+      color: var(--green);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: .83rem;
+      letter-spacing: .04em
+    }
+
+    .question-title {
+      font-family: Georgia, serif;
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      color: var(--green);
+      margin: 16px 0 8px
+    }
+
+    .clue-label {
+      color: var(--red);
+      font-size: .76rem;
+      letter-spacing: .14em;
+      font-weight: 900;
+      margin: 16px 0 6px
+    }
+
+    .clue {
+      font-size: 1.12rem;
+      line-height: 1.6;
+      margin: 0 0 22px
+    }
+
+    .answers {
+      display: grid;
+      gap: 10px
+    }
+
+    .answer {
+      width: 100%;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      text-align: left;
+      padding: 13px 15px;
+      border: 2px solid #e3e9e1;
+      background: #fff;
+      border-radius: 13px;
+      font: inherit;
+      font-weight: 650;
+      color: var(--ink);
+      cursor: pointer;
+      transition: .16s
+    }
+
+    .answer:hover:not(:disabled) {
+      border-color: var(--green2);
+      background: #f3f8f2;
+      transform: translateY(-1px)
+    }
+
+    .answer .letter {
+      flex: 0 0 32px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #edf3ed;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      color: var(--green)
+    }
+
+    .answer:disabled {
+      cursor: default;
+      opacity: 1
+    }
+
+    .answer.correct {
+      border-color: #32935e;
+      background: #edf9f0
+    }
+
+    .answer.correct .letter {
+      background: #32935e;
+      color: white
+    }
+
+    .answer.wrong {
+      border-color: #d35c5c;
+      background: #fff1f0
+    }
+
+    .answer.wrong .letter {
+      background: #d35c5c;
+      color: white
+    }
+
+    .feedback {
+      margin-top: 18px;
+      border-radius: 15px;
+      padding: 17px;
+      display: none
+    }
+
+    .feedback.show {
+      display: block;
+      animation: pop .22s ease
+    }
+
+    .feedback.bad {
+      background: #fff1f0;
+      border: 1px solid #f1c7c3;
+      color: #7f2d2b
+    }
+
+    .feedback.good {
+      background: #fff7df;
+      border: 1px solid #eed18a;
+      color: #6a4b08;
+      text-align: center
+    }
+
+    .feedback h3 {
+      margin: 0 0 7px;
+      font-size: 1.3rem
+    }
+
+    .revealed-song {
+      font-family: Georgia, serif;
+      font-weight: 800;
+      font-size: clamp(1.25rem, 3vw, 1.75rem);
+      margin: 8px 0;
+      color: #17563c
+    }
+
+    .feedback p {
+      margin: 5px 0;
+      line-height: 1.5
+    }
+
+    .next-btn,
+    .main-btn,
+    .playlist-btn {
+      border: 0;
+      background: var(--green);
+      color: #fff;
+      font-weight: 800;
+      padding: 12px 17px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 1rem;
+      margin-top: 12px
+    }
+
+    .next-btn:hover,
+    .main-btn:hover,
+    .playlist-btn:hover {
+      background: var(--green2)
+    }
+
+    .nav-card {
+      padding: 17px
+    }
+
+    .nav-card h2 {
+      margin: 0 0 10px;
+      color: var(--green);
+      font-size: 1.1rem
+    }
+
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 7px
+    }
+
+    .nav-btn {
+      border: 1px solid #dce5dc;
+      background: #f8fbf7;
+      color: var(--green);
+      font-weight: 800;
+      border-radius: 9px;
+      min-height: 40px;
+      cursor: pointer
+    }
+
+    .nav-btn:hover {
+      border-color: var(--green2)
+    }
+
+    .nav-btn.active {
+      background: var(--green);
+      color: white;
+      border-color: var(--green)
+    }
+
+    .nav-btn.done {
+      background: #e3f3e6;
+      border-color: #9cc5a6;
+      color: #246640
+    }
+
+    .nav-btn.done.active {
+      background: var(--green);
+      color: #fff
+    }
+
+    .nav-btn.bonus {
+      border-style: dashed;
+      border-color: #bd963e
+    }
+
+    .nav-help {
+      font-size: .82rem;
+      color: var(--muted);
+      line-height: 1.45;
+      margin: 12px 0 0
+    }
+
+    .reset {
+      border: 0;
+      background: none;
+      color: #7a5148;
+      text-decoration: underline;
+      cursor: pointer;
+      padding: 10px 2px;
+      font-size: .9rem
+    }
+
+    .finale {
+      display: none;
+      text-align: center;
+      padding: 28px 20px
+    }
+
+    .finale.show {
+      display: block
+    }
+
+    .finale h2 {
+      font-family: Georgia, serif;
+      font-size: clamp(1.8rem, 5vw, 2.6rem);
+      color: var(--green)
+    }
+
+    .finale .big-emoji {
+      font-size: 3.5rem;
+      animation: bounce 1s infinite alternate
+    }
+
+    .finale p {
+      line-height: 1.6
+    }
+
+    .playlist-area {
+      background: #f3f8f2;
+      border: 1px solid #d6e6d6;
+      border-radius: 16px;
+      padding: 16px;
+      margin: 16px auto;
+      max-width: 560px
+    }
+
+    .playlist-area .playlist-btn {
+      display: inline-block;
+      text-decoration: none
+    }
+
+    .playlist-long {
+      font-size: .82rem;
+      overflow-wrap: anywhere;
+      margin-top: 10px
+    }
+
+    .playlist-long a {
+      color: var(--green2)
+    }
+
+    .footer-note {
+      text-align: center;
+      color: #64746b;
+      font-size: .82rem;
+      margin: 22px 0 0
+    }
+
+    .welcome-card {
+      background: #fff;
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      padding: clamp(28px, 5vw, 48px);
+      text-align: center;
+      max-width: 720px;
+      margin: 35px auto;
+    }
+
+    .welcome-card h2 {
+      font-family: Georgia, serif;
+      color: var(--green);
+      font-size: clamp(1.8rem, 5vw, 2.5rem);
+      margin: 0 0 14px;
+    }
+
+    .welcome-card p {
+      line-height: 1.7;
+      font-size: 1.05rem;
+    }
+
+    .welcome-intro {
+      color: var(--muted);
+      font-size: 1.15rem !important;
+    }
+
+    .welcome-instructions {
+      background: #f3f8f2;
+      border-radius: 15px;
+      padding: 18px 22px;
+      margin: 22px 0;
+      text-align: left;
+    }
+
+    .welcome-instructions p {
+      margin: 8px 0;
+    }
+
+    .welcome-btn {
+      border: 0;
+      background: var(--green);
+      color: white;
+      font-weight: 800;
+      padding: 15px 28px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 1.05rem;
+      margin-top: 15px;
+    }
+
+    .welcome-btn:hover {
+      background: var(--green2);
+    }
+
+    @keyframes pop {
+      from {
+        transform: scale(.96);
+        opacity: .3
+      }
+
+      to {
+        transform: scale(1);
+        opacity: 1
+      }
+    }
+
+    @keyframes bounce {
+      from {
+        transform: translateY(0)
+      }
+
+      to {
+        transform: translateY(-9px)
+      }
+    }
+
+    .confetti {
+      font-size: 1.6rem;
+      letter-spacing: 6px;
+      animation: pop .3s ease
+    }
+
+    @media(max-width:760px) {
+      .layout {
+        grid-template-columns: 1fr
+      }
+
+      .nav-card {
+        order: 2
+      }
+
+      .game-card {
+        order: 1
+      }
+
+      .nav-grid {
+        grid-template-columns: repeat(6, 1fr)
+      }
+
+      header {
+        padding: 23px 12px 27px
+      }
+    }
+  </style>
 </head>
+
 <body>
-<header><h1>🎄 HR Holiday Harmonies 🎄</h1><p>Visit every cubicle, solve the clues, and unlock the holiday songs!</p></header>
-<main class="wrap">
-  <div class="progress-wrap"><span id="progressText">0 of 27 locations solved</span><span id="progressPct">0%</span></div>
-  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
-  <div class="layout" id="gameLayout">
-    <section class="panel game-card" aria-live="polite">
-      <div class="location-pill" id="locationPill">🎁 LOCATION 1 OF 27</div>
-      <h2 class="question-title">Guess the Holiday Harmony!</h2>
-      <div class="clue-label">YOUR CLUE</div>
-      <p class="clue" id="clueText"></p>
-      <div class="answers" id="answers"></div>
-      <div class="feedback bad" id="wrongFeedback"><h3>🤔 Not quite!</h3><p>That's not the song Santa is looking for. Give it another guess!</p></div>
-      <div class="feedback good" id="correctFeedback"><div class="confetti">🎉 ✨ 🎊 ✨ 🎉</div><h3>YOU GOT IT!</h3><p>The song is…</p><div class="revealed-song" id="revealedSong"></div><p id="successMessage">You're on the nice list! 🎅</p><button class="next-btn" id="nextBtn">Next Cubicle Location →</button></div>
+  <header>
+    <h1>🎄 HR Holiday Harmonies 🎄</h1>
+    <p>Visit every cubicle, solve the clues, and unlock the holiday songs!</p>
+  </header>
+  <main class="wrap">
+    <section class="panel welcome-card" id="welcomePage">
+      <div class="big-emoji">🎄🎶✨</div>
+      <h2>Welcome to HR Holiday Harmonies!</h2>
+      <p class="welcome-intro">Get ready for a little friendly competition!</p>
+
+      <p>Visit each cubicle location, read the music clue, and see if you can identify the song.</p>
+
+      <div class="welcome-instructions">
+        <p>🎵 <strong>Visit the locations:</strong> Work your way through all 27 challenges.</p>
+        <p>🎁 <strong>Solve the clues:</strong> Choose the correct song from the multiple-choice answers.</p>
+        <p>🎉 <strong>Reveal the song:</strong> Get the answer right to unlock the song title.</p>
+        <p>🏆 <strong>Complete the challenge:</strong> Solve every location to unlock a special surprise!</p>
+      </div>
+
+      <p><strong>Think you know your holiday hits? Let's find out!</strong></p>
+
+      <button class="welcome-btn" id="startGameBtn">Let's Get Started! →</button>
     </section>
-    <aside class="panel nav-card"><h2>🎄 Your Locations</h2><div class="nav-grid" id="navGrid"></div><p class="nav-help">Tap any number to visit that location. Green numbers are solved!</p><button class="reset" id="resetBtn">↻ Reset game progress</button></aside>
-  </div>
-  <section class="panel finale" id="finale"><div class="big-emoji">🎉🎄🎅🎁</div><h2>You Did It!</h2><p>You solved all 27 Christmas song challenges!<br>Santa is impressed with your holiday knowledge!</p><p class="confetti">❄️ ✨ 🎁 ✨ ❄️</p>
-    <div class="playlist-area"><p>Santa is impressed with your holiday knowledge and has gifted you the HR Holiday Harmonies Playlist. Enjoy!</p><a class="playlist-btn" href="https://bit.ly/48K63lh" target="_blank" rel="noopener noreferrer">🎧 Open the HR Holiday Harmonies Playlist</a><div class="playlist-long">Direct Spotify link: <a href="https://open.spotify.com/playlist/1i3gWEoBhu1cRqpztrFzX5?si=PwYxhE6DTVe9OWAplPvtEA&utm_source=copy-link&pi=ueGx8BXhTzObv&sci=spotify%3Acard-config%3A6btx7RozQMP3HlOfM3ZjUp" target="_blank" rel="noopener noreferrer">https://open.spotify.com/playlist/1i3gWEoBhu1cRqpztrFzX5?si=PwYxhE6DTVe9OWAplPvtEA&utm_source=copy-link&pi=ueGx8BXhTzObv&sci=spotify%3Acard-config%3A6btx7RozQMP3HlOfM3ZjUp</a></div></div>
-    <button class="main-btn" id="playAgainBtn">Play Again</button></section>
-  <p class="footer-note">A little trivia, a lot of holiday cheer! ✨</p>
-</main>
-<script>
-const challenges = [
- {song:"Aires de Navidad",clue:"This Spanish-language title celebrates the sounds and spirit of Christmas. What song is it?",choices:["Feliz Navidad","Mele Kalikimaka","Christmas Time Is Here"]},
- {song:"Silent Night",clue:"This beloved carol describes a peaceful, holy evening and the birth of a child in Bethlehem.",choices:["Joy to the World","White Christmas","The Christmas Song"]},
- {song:"All I Want for Christmas Is You",clue:"This pop holiday hit features a singer who desperately wants just one thing for Christmas—and it isn't wrapped under the tree.",choices:["Santa Baby","Last Christmas","Christmas Tree Farm"]},
- {song:"Do They Know It's Christmas?",clue:"This charity song brought together famous British and Irish musicians in the 1980s to raise money for famine relief in Africa.",choices:["Last Christmas","This Christmas","Funky, Funky X-mas"]},
- {song:"Christmas Tree Farm",clue:"This song recalls a happy, romantic Christmas setting surrounded by trees, snow, and childhood holiday memories.",choices:["White Christmas","Let It Snow","Candy Cane Lane"]},
- {song:"Blue Christmas",clue:"The singer is feeling anything but cheerful because Christmas without the person he loves makes the season feel sad and lonely.",choices:["White Christmas","Hard Candy Christmas","Silent Night"]},
- {song:"Joy to the World",clue:"This traditional carol is a joyful proclamation welcoming the arrival of the King and celebrating the whole world.",choices:["Silent Night","White Christmas","The Christmas Song"]},
- {song:"You're a Mean One, Mr. Grinch",clue:"This song describes a certain green Christmas character as downright awful, nasty, and not exactly welcome at holiday celebrations.",choices:["Rudolph the Red-Nosed Reindeer","Christmas Time Is Here","Funky, Funky X-mas"]},
- {song:"Jingle Bells",clue:"This song takes us on a ride in a one-horse open sleigh, with plenty of laughter and bells along the way.",choices:["Rudolph the Red-Nosed Reindeer","Sleigh Ride","Feliz Navidad"]},
- {song:"Let It Snow",clue:"Outside the weather is frightful, but staying inside with someone special makes the storm feel wonderful.",choices:["Blue Christmas","Silent Night","White Christmas"]},
- {song:"Santa Baby",clue:"The singer is sweet-talking a certain jolly gift-giver and requesting some very luxurious presents.",choices:["Hard Candy Christmas","Candy Cane Lane","I Saw Mommy Kissing Santa Claus"]},
- {song:"Christmas Time Is Here / Charlie Brown Christmas",clue:"This song is associated with a beloved animated special featuring a round-headed boy, a little tree, and his beagle.",choices:["You're a Mean One, Mr. Grinch","The Christmas Song","White Christmas"]},
- {song:"12 Days of Christmas",clue:"This song counts a series of increasingly ridiculous gifts from a true love, starting with a bird in a pear tree.",choices:["Jingle Bells","Joy to the World","Christmas Time Is Here"]},
- {song:"Hard Candy Christmas",clue:"Despite the holiday being difficult, the singer tries to stay strong and make the best of things. The title sounds sweet, but the emotions are bittersweet.",choices:["Santa Baby","Candy Cane Lane","This Christmas"]},
- {song:"The Christmas Song",clue:"The opening image of this classic makes you think of roasting chestnuts and a cozy fire on a cold winter evening.",choices:["Chestnuts Roasting on an Open Fire","Merry Christmas to You","The Christmas Melody"]},
- {song:"I Saw Mommy Kissing Santa Claus",clue:"A young observer discovers a surprising holiday scene involving their mother and someone dressed in a red suit.",choices:["Santa Baby","Rudolph the Red-Nosed Reindeer","You're a Mean One, Mr. Grinch"]},
- {song:"Mele Kalikimaka",clue:"This song delivers Christmas greetings from a tropical island paradise, where palm trees replace snowy landscapes.",choices:["Feliz Navidad","Let It Snow","Aires de Navidad"]},
- {song:"Last Christmas",clue:"Someone gave their heart to the wrong person last year and is determined to be more careful this holiday season.",choices:["All I Want for Christmas Is You","This Christmas","Do They Know It's Christmas?"]},
- {song:"Candy Cane Lane",clue:"This modern holiday song invites you to a magical, candy-themed Christmas destination full of festive sights.",choices:["Santa Baby","Christmas Tree Farm","Jingle Bells"]},
- {song:"The Nutcracker Suite",clue:"This famous orchestral ballet features a toy soldier, a magical kingdom, and a sugar-plum fairy.",choices:["Sleigh Ride","A Christmas Carol","Christmas Time Is Here"]},
- {song:"The Chanukah Song",clue:"This humorous holiday song celebrates Hanukkah by listing celebrities who share the Jewish faith.",choices:["Feliz Navidad","Do They Know It's Christmas?","Funky, Funky X-mas"]},
- {song:"Feliz Navidad",clue:"This holiday song mixes English and Spanish and sends warm wishes for a merry Christmas and a happy new year.",choices:["Aires de Navidad","Mele Kalikimaka","Joy to the World"]},
- {song:"Rudolph the Red-Nosed Reindeer",clue:"One of Santa's reindeer was teased for being different until his unusual feature became the reason he saved Christmas.",choices:["Jingle Bells","Frosty the Snowman","Santa Baby"]},
- {song:"White Christmas",clue:"The singer dreams of a holiday filled with snow, old-fashioned Christmas scenery, and nostalgic memories.",choices:["Winter Wonderland","Let It Snow","Snow"],customChoices:["White Christmas","Winter Wonderland","Let It Snow","Snow"]},
- {song:"This Christmas",clue:"This soulful holiday song talks about the magic of the season, with mistletoe, good times, and love in the air.",choices:["Christmas Tree Farm","Last Christmas","Do They Know It's Christmas?"]},
- {song:"Funky, Funky X-mas",clue:"This holiday track has a playful, groove-filled title that sounds more like a dance party than a quiet night by the fireplace.",choices:["Christmas Time Is Here","The Christmas Song","Silent Night"]},
- {song:"Rocking Around the Christmas Tree",clue:"BONUS! This upbeat holiday favorite invites everyone to dance around a decorated evergreen to the sound of holiday music.",choices:["Jingle Bells","DJ Play a Christmas Song","Santa Baby"],bonus:true}
-];
-const storageKey='officeChristmasTriviaSolved_v2_27';let current=0,solved=new Set();try{solved=new Set(JSON.parse(localStorage.getItem(storageKey)||'[]'))}catch(e){solved=new Set()}
-const clueText=document.getElementById('clueText'),answers=document.getElementById('answers'),locationPill=document.getElementById('locationPill'),navGrid=document.getElementById('navGrid'),wrongFeedback=document.getElementById('wrongFeedback'),correctFeedback=document.getElementById('correctFeedback'),revealedSong=document.getElementById('revealedSong'),progressText=document.getElementById('progressText'),progressPct=document.getElementById('progressPct'),progressFill=document.getElementById('progressFill'),nextBtn=document.getElementById('nextBtn');
-const bellFile = 'audio/universfield-clear-bell-chime-487898.mp3';
 
-function playCorrectBell() {
-  const bell = new Audio(bellFile);
-  bell.volume = 0.8;
+    <div id="gameContent" style="display:none">
 
-  bell.play().catch(error => {
-    console.error('Bell playback failed:', error);
-  });
-}
+      <div class="progress-wrap"><span id="progressText">0 of 27 locations solved</span><span id="progressPct">0%</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <div class="layout" id="gameLayout">
+        <section class="panel game-card" aria-live="polite">
+          <div class="location-pill" id="locationPill">🎁 LOCATION 1 OF 27</div>
+          <h2 class="question-title">Guess the Holiday Harmony!</h2>
+          <div class="clue-label">YOUR CLUE</div>
+          <p class="clue" id="clueText"></p>
+          <div class="answers" id="answers"></div>
+          <div class="feedback bad" id="wrongFeedback">
+            <h3>🤔 Not quite!</h3>
+            <p>That's not the song Santa is looking for. Give it another guess!</p>
+          </div>
+          <div class="feedback good" id="correctFeedback">
+            <div class="confetti">🎉 ✨ 🎊 ✨ 🎉</div>
+            <h3>YOU GOT IT!</h3>
+            <p>The song is…</p>
+            <div class="revealed-song" id="revealedSong"></div>
+            <p id="successMessage">You're on the nice list! 🎅</p><button class="next-btn" id="nextBtn">Next Cubicle
+              Location →</button>
+          </div>
+        </section>
+        <aside class="panel nav-card">
+          <h2>🎄 Your Locations</h2>
+          <div class="nav-grid" id="navGrid"></div>
+          <p class="nav-help">Tap any number to visit that location. Green numbers are solved!</p><button class="reset"
+            id="resetBtn">↻ Reset game progress</button>
+        </aside>
+      </div>
+      <section class="panel finale" id="finale">
+        <div class="big-emoji">🎉🎄🎅🎁</div>
+        <h2>You Did It!</h2>
+        <p>You solved all 27 Christmas song challenges!<br>Santa is impressed with your holiday knowledge!</p>
+        <p class="confetti">❄️ ✨ 🎁 ✨ ❄️</p>
+        <div class="playlist-area">
+          <p>Santa is impressed with your holiday knowledge and has gifted you the HR Holiday Harmonies Playlist. Enjoy!
+          </p><a class="playlist-btn" href="https://bit.ly/48K63lh" target="_blank" rel="noopener noreferrer">🎧 Open
+            the HR Holiday Harmonies Playlist</a>
+          <div class="playlist-long">Direct Spotify link: <a
+              href="https://open.spotify.com/playlist/1i3gWEoBhu1cRqpztrFzX5?si=PwYxhE6DTVe9OWAplPvtEA&utm_source=copy-link&pi=ueGx8BXhTzObv&sci=spotify%3Acard-config%3A6btx7RozQMP3HlOfM3ZjUp"
+              target="_blank"
+              rel="noopener noreferrer">https://open.spotify.com/playlist/1i3gWEoBhu1cRqpztrFzX5?si=PwYxhE6DTVe9OWAplPvtEA&utm_source=copy-link&pi=ueGx8BXhTzObv&sci=spotify%3Acard-config%3A6btx7RozQMP3HlOfM3ZjUp</a>
+          </div>
+        </div>
+        <button class="main-btn" id="playAgainBtn">Play Again</button>
+      </section>
+    </div>
+    <p class="footer-note">A little trivia, a lot of holiday cheer! ✨</p>
+  </main>
+  <script>
+    const challenges = [
+      {song: "Aires de Navidad", clue: "This Spanish-language title celebrates the sounds and spirit of Christmas. What song is it?", choices: ["Feliz Navidad", "Mele Kalikimaka", "Christmas Time Is Here"]},
+      {song: "Silent Night", clue: "This beloved carol describes a peaceful, holy evening and the birth of a child in Bethlehem.", choices: ["Joy to the World", "White Christmas", "The Christmas Song"]},
+      {song: "All I Want for Christmas Is You", clue: "This pop holiday hit features a singer who desperately wants just one thing for Christmas—and it isn't wrapped under the tree.", choices: ["Santa Baby", "Last Christmas", "Christmas Tree Farm"]},
+      {song: "Do They Know It's Christmas?", clue: "This charity song brought together famous British and Irish musicians in the 1980s to raise money for famine relief in Africa.", choices: ["Last Christmas", "This Christmas", "Funky, Funky X-mas"]},
+      {song: "Christmas Tree Farm", clue: "This song recalls a happy, romantic Christmas setting surrounded by trees, snow, and childhood holiday memories.", choices: ["White Christmas", "Let It Snow", "Candy Cane Lane"]},
+      {song: "Blue Christmas", clue: "The singer is feeling anything but cheerful because Christmas without the person he loves makes the season feel sad and lonely.", choices: ["White Christmas", "Hard Candy Christmas", "Silent Night"]},
+      {song: "Joy to the World", clue: "This traditional carol is a joyful proclamation welcoming the arrival of the King and celebrating the whole world.", choices: ["Silent Night", "White Christmas", "The Christmas Song"]},
+      {song: "You're a Mean One, Mr. Grinch", clue: "This song describes a certain green Christmas character as downright awful, nasty, and not exactly welcome at holiday celebrations.", choices: ["Rudolph the Red-Nosed Reindeer", "Christmas Time Is Here", "Funky, Funky X-mas"]},
+      {song: "Jingle Bells", clue: "This song takes us on a ride in a one-horse open sleigh, with plenty of laughter and bells along the way.", choices: ["Rudolph the Red-Nosed Reindeer", "Sleigh Ride", "Feliz Navidad"]},
+      {song: "Let It Snow", clue: "Outside the weather is frightful, but staying inside with someone special makes the storm feel wonderful.", choices: ["Blue Christmas", "Silent Night", "White Christmas"]},
+      {song: "Santa Baby", clue: "The singer is sweet-talking a certain jolly gift-giver and requesting some very luxurious presents.", choices: ["Hard Candy Christmas", "Candy Cane Lane", "I Saw Mommy Kissing Santa Claus"]},
+      {song: "Christmas Time Is Here / Charlie Brown Christmas", clue: "This song is associated with a beloved animated special featuring a round-headed boy, a little tree, and his beagle.", choices: ["You're a Mean One, Mr. Grinch", "The Christmas Song", "White Christmas"]},
+      {song: "12 Days of Christmas", clue: "This song counts a series of increasingly ridiculous gifts from a true love, starting with a bird in a pear tree.", choices: ["Jingle Bells", "Joy to the World", "Christmas Time Is Here"]},
+      {song: "Hard Candy Christmas", clue: "Despite the holiday being difficult, the singer tries to stay strong and make the best of things. The title sounds sweet, but the emotions are bittersweet.", choices: ["Santa Baby", "Candy Cane Lane", "This Christmas"]},
+      {song: "The Christmas Song", clue: "The opening image of this classic makes you think of roasting chestnuts and a cozy fire on a cold winter evening.", choices: ["Chestnuts Roasting on an Open Fire", "Merry Christmas to You", "The Christmas Melody"]},
+      {song: "I Saw Mommy Kissing Santa Claus", clue: "A young observer discovers a surprising holiday scene involving their mother and someone dressed in a red suit.", choices: ["Santa Baby", "Rudolph the Red-Nosed Reindeer", "You're a Mean One, Mr. Grinch"]},
+      {song: "Mele Kalikimaka", clue: "This song delivers Christmas greetings from a tropical island paradise, where palm trees replace snowy landscapes.", choices: ["Feliz Navidad", "Let It Snow", "Aires de Navidad"]},
+      {song: "Last Christmas", clue: "Someone gave their heart to the wrong person last year and is determined to be more careful this holiday season.", choices: ["All I Want for Christmas Is You", "This Christmas", "Do They Know It's Christmas?"]},
+      {song: "Candy Cane Lane", clue: "This modern holiday song invites you to a magical, candy-themed Christmas destination full of festive sights.", choices: ["Santa Baby", "Christmas Tree Farm", "Jingle Bells"]},
+      {song: "The Nutcracker Suite", clue: "This famous orchestral ballet features a toy soldier, a magical kingdom, and a sugar-plum fairy.", choices: ["Sleigh Ride", "A Christmas Carol", "Christmas Time Is Here"]},
+      {song: "The Chanukah Song", clue: "This humorous holiday song celebrates Hanukkah by listing celebrities who share the Jewish faith.", choices: ["Feliz Navidad", "Do They Know It's Christmas?", "Funky, Funky X-mas"]},
+      {song: "Feliz Navidad", clue: "This holiday song mixes English and Spanish and sends warm wishes for a merry Christmas and a happy new year.", choices: ["Aires de Navidad", "Mele Kalikimaka", "Joy to the World"]},
+      {song: "Rudolph the Red-Nosed Reindeer", clue: "One of Santa's reindeer was teased for being different until his unusual feature became the reason he saved Christmas.", choices: ["Jingle Bells", "Frosty the Snowman", "Santa Baby"]},
+      {song: "White Christmas", clue: "The singer dreams of a holiday filled with snow, old-fashioned Christmas scenery, and nostalgic memories.", choices: ["Winter Wonderland", "Let It Snow", "Snow"], customChoices: ["White Christmas", "Winter Wonderland", "Let It Snow", "Snow"]},
+      {song: "This Christmas", clue: "This soulful holiday song talks about the magic of the season, with mistletoe, good times, and love in the air.", choices: ["Christmas Tree Farm", "Last Christmas", "Do They Know It's Christmas?"]},
+      {song: "Funky, Funky X-mas", clue: "This holiday track has a playful, groove-filled title that sounds more like a dance party than a quiet night by the fireplace.", choices: ["Christmas Time Is Here", "The Christmas Song", "Silent Night"]},
+      {song: "Rocking Around the Christmas Tree", clue: "BONUS! This upbeat holiday favorite invites everyone to dance around a decorated evergreen to the sound of holiday music.", choices: ["Jingle Bells", "DJ Play a Christmas Song", "Santa Baby"], bonus: true}
+    ];
+    const storageKey = 'officeChristmasTriviaSolved_v2_27'; let current = 0, solved = new Set(); try {solved = new Set(JSON.parse(localStorage.getItem(storageKey) || '[]'))} catch (e) {solved = new Set()}
+    const clueText = document.getElementById('clueText'), answers = document.getElementById('answers'), locationPill = document.getElementById('locationPill'), navGrid = document.getElementById('navGrid'), wrongFeedback = document.getElementById('wrongFeedback'), correctFeedback = document.getElementById('correctFeedback'), revealedSong = document.getElementById('revealedSong'), progressText = document.getElementById('progressText'), progressPct = document.getElementById('progressPct'), progressFill = document.getElementById('progressFill'), nextBtn = document.getElementById('nextBtn');
+    const bellFile = 'audio/universfield-clear-bell-chime-487898.mp3';
 
-function shuffled(a){return [...a].sort(()=>Math.random()-.5)}function persist(){try{localStorage.setItem(storageKey,JSON.stringify([...solved]))}catch(e){}}
-function renderNav(){navGrid.innerHTML='';challenges.forEach((c,i)=>{const b=document.createElement('button');b.className='nav-btn'+(solved.has(i)?' done':'')+(current===i?' active':'')+(c.bonus?' bonus':'');b.textContent=c.bonus?'★':i+1;b.title=c.bonus?'Bonus location':(solved.has(i)?'Solved':'Location '+(i+1));b.setAttribute('aria-label',c.bonus?'Bonus location':`Location ${i+1}${solved.has(i)?', solved':''}`);b.onclick=()=>{current=i;render()};navGrid.appendChild(b)});const n=solved.size,p=Math.round(n/challenges.length*100);progressText.textContent=`${n} of ${challenges.length} locations solved`;progressPct.textContent=p+'%';progressFill.style.width=p+'%'}
-function render(){const c=challenges[current];locationPill.textContent=c.bonus?`🎁 BONUS LOCATION ${current+1} OF ${challenges.length}`:`🎁 LOCATION ${current+1} OF ${challenges.length}`;clueText.textContent=c.clue;wrongFeedback.classList.remove('show');correctFeedback.classList.remove('show');answers.innerHTML='';const choices=c.customChoices||[c.song,...c.choices];shuffled(choices).forEach((opt,i)=>{const b=document.createElement('button');b.className='answer';b.innerHTML=`<span class="letter">${String.fromCharCode(65+i)}</span><span>${escapeHtml(opt)}</span>`;b.onclick=()=>checkAnswer(opt,b);answers.appendChild(b)});if(solved.has(current))revealSolved();renderNav();document.getElementById('gameLayout').style.display='grid';document.getElementById('finale').classList.remove('show')}
+    function playCorrectBell() {
+      const bell = new Audio(bellFile);
+      bell.volume = 0.8;
 
-function checkAnswer(option, button) {
-  if (option === challenges[current].song) {
-    solved.add(current);
-    persist();
-    revealSolved();
-    renderNav();
+      bell.play().catch(error => {
+        console.error('Bell playback failed:', error);
+      });
+    }
 
-    answers.querySelectorAll('button').forEach(b => {
-      b.disabled = true;
-      if (b === button) b.classList.add('correct');
-    });
+    function shuffled(a) {return [...a].sort(() => Math.random() - .5)} function persist() {try {localStorage.setItem(storageKey, JSON.stringify([...solved]))} catch (e) { } }
+    function renderNav() {navGrid.innerHTML = ''; challenges.forEach((c, i) => {const b = document.createElement('button'); b.className = 'nav-btn' + (solved.has(i) ? ' done' : '') + (current === i ? ' active' : '') + (c.bonus ? ' bonus' : ''); b.textContent = c.bonus ? '★' : i + 1; b.title = c.bonus ? 'Bonus location' : (solved.has(i) ? 'Solved' : 'Location ' + (i + 1)); b.setAttribute('aria-label', c.bonus ? 'Bonus location' : `Location ${i + 1}${solved.has(i) ? ', solved' : ''}`); b.onclick = () => {current = i; render()}; navGrid.appendChild(b)}); const n = solved.size, p = Math.round(n / challenges.length * 100); progressText.textContent = `${n} of ${challenges.length} locations solved`; progressPct.textContent = p + '%'; progressFill.style.width = p + '%'}
+    function render() {const c = challenges[current]; locationPill.textContent = c.bonus ? `🎁 BONUS LOCATION ${current + 1} OF ${challenges.length}` : `🎁 LOCATION ${current + 1} OF ${challenges.length}`; clueText.textContent = c.clue; wrongFeedback.classList.remove('show'); correctFeedback.classList.remove('show'); answers.innerHTML = ''; const choices = c.customChoices || [c.song, ...c.choices]; shuffled(choices).forEach((opt, i) => {const b = document.createElement('button'); b.className = 'answer'; b.innerHTML = `<span class="letter">${String.fromCharCode(65 + i)}</span><span>${escapeHtml(opt)}</span>`; b.onclick = () => checkAnswer(opt, b); answers.appendChild(b)}); if (solved.has(current)) revealSolved(); renderNav(); document.getElementById('gameLayout').style.display = 'grid'; document.getElementById('finale').classList.remove('show')}
 
-    wrongFeedback.classList.remove('show');
+    function checkAnswer(option, button) {
+      if (option === challenges[current].song) {
+        solved.add(current);
+        persist();
+        revealSolved();
+        renderNav();
 
-    // Play bell immediately after the correct answer click
-    playCorrectBell();
+        answers.querySelectorAll('button').forEach(b => {
+          b.disabled = true;
+          if (b === button) b.classList.add('correct');
+        });
 
-  } else {
-    button.classList.add('wrong');
-    button.disabled = true;
-    wrongFeedback.classList.add('show');
-  }
-}
+        wrongFeedback.classList.remove('show');
 
-function revealSolved(){revealedSong.textContent=challenges[current].song;correctFeedback.classList.add('show');wrongFeedback.classList.remove('show');answers.querySelectorAll('button').forEach(b=>{b.disabled=true;if(b.textContent.slice(1).trim()===challenges[current].song)b.classList.add('correct')});nextBtn.textContent=solved.size===challenges.length?'See Your Finale 🎉':(current===challenges.length-1?'Find an Unsolved Location →':'Next Cubicle Location →')}
-function escapeHtml(s){return s.replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]))}
-nextBtn.onclick=()=>{if(solved.size===challenges.length){document.getElementById('gameLayout').style.display='none';document.getElementById('finale').classList.add('show')}else{let n=current+1;while(n<challenges.length&&solved.has(n))n++;if(n>=challenges.length)n=challenges.findIndex((_,i)=>!solved.has(i));if(n>=0){current=n;render()}}};document.getElementById('resetBtn').onclick=()=>{if(confirm('Reset all solved locations on this device?')){solved.clear();persist();current=0;render()}};document.getElementById('playAgainBtn').onclick=()=>{solved.clear();persist();current=0;render()};render();
-</script>
+        // Play bell immediately after the correct answer click
+        playCorrectBell();
+
+      } else {
+        button.classList.add('wrong');
+        button.disabled = true;
+        wrongFeedback.classList.add('show');
+      }
+    }
+
+    function revealSolved() {revealedSong.textContent = challenges[current].song; correctFeedback.classList.add('show'); wrongFeedback.classList.remove('show'); answers.querySelectorAll('button').forEach(b => {b.disabled = true; if (b.textContent.slice(1).trim() === challenges[current].song) b.classList.add('correct')}); nextBtn.textContent = solved.size === challenges.length ? 'See Your Finale 🎉' : (current === challenges.length - 1 ? 'Find an Unsolved Location →' : 'Next Cubicle Location →')}
+    function escapeHtml(s) {return s.replace(/[&<>"']/g, ch => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[ch]))}
+    
+    nextBtn.onclick = () => {
+      if (solved.size === challenges.length) {
+        document.getElementById('gameLayout').style.display = 'none'; 
+        document.getElementById('finale').classList.add('show')
+      } 
+      else {let n = current + 1; 
+        while (n < challenges.length && solved.has(n)) n++; 
+        if (n >= challenges.length) n = challenges.findIndex((_, i) => !solved.has(i)); 
+        if (n >= 0) {current = n; render()} }
+      }; 
+      
+      document.getElementById('resetBtn').onclick = () => {
+        if (confirm('Reset all solved locations on this device?')) {
+          solved.clear(); persist(); current = 0; render()
+        } 
+      }; 
+      
+      document.getElementById('playAgainBtn').onclick=()=>{
+        solved.clear();persist();current=0;render()
+      };
+
+      document.getElementById('startGameBtn').onclick=()=>{
+        document.getElementById('welcomePage').style.display='none';
+        document.getElementById('gameContent').style.display='block';
+        
+  render();
+};
+
+  </script>
 </body>
+
 </html>
