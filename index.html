@@ -66,15 +66,49 @@ const challenges = [
  {song:"White Christmas",clue:"The singer dreams of a holiday filled with snow, old-fashioned Christmas scenery, and nostalgic memories.",choices:["Winter Wonderland","Let It Snow","Snow"],customChoices:["White Christmas","Winter Wonderland","Let It Snow","Snow"]},
  {song:"This Christmas",clue:"This soulful holiday song talks about the magic of the season, with mistletoe, good times, and love in the air.",choices:["Christmas Tree Farm","Last Christmas","Do They Know It's Christmas?"]},
  {song:"Funky, Funky X-mas",clue:"This holiday track has a playful, groove-filled title that sounds more like a dance party than a quiet night by the fireplace.",choices:["Christmas Time Is Here","The Christmas Song","Silent Night"]},
- {song:"Rocking Around the Christmas Tree",clue:"BONUS! This upbeat holiday favorite invites everyone to dance around a decorated evergreen to the sound of holiday music.",choices:["Jingle Bells","Rocking Around the Christmas Tree","Santa Baby"],bonus:true}
+ {song:"Rocking Around the Christmas Tree",clue:"BONUS! This upbeat holiday favorite invites everyone to dance around a decorated evergreen to the sound of holiday music.",choices:["Jingle Bells","DJ Play a Christmas Song","Santa Baby"],bonus:true}
 ];
 const storageKey='officeChristmasTriviaSolved_v2_27';let current=0,solved=new Set();try{solved=new Set(JSON.parse(localStorage.getItem(storageKey)||'[]'))}catch(e){solved=new Set()}
 const clueText=document.getElementById('clueText'),answers=document.getElementById('answers'),locationPill=document.getElementById('locationPill'),navGrid=document.getElementById('navGrid'),wrongFeedback=document.getElementById('wrongFeedback'),correctFeedback=document.getElementById('correctFeedback'),revealedSong=document.getElementById('revealedSong'),progressText=document.getElementById('progressText'),progressPct=document.getElementById('progressPct'),progressFill=document.getElementById('progressFill'),nextBtn=document.getElementById('nextBtn');
-const correctBell=new Audio('audio/universfield-clear-bell-chime-487898.mp3');correctBell.preload='auto';
+const bellFile = 'audio/universfield-clear-bell-chime-487898.mp3';
+
+function playCorrectBell() {
+  const bell = new Audio(bellFile);
+  bell.volume = 0.8;
+
+  bell.play().catch(error => {
+    console.error('Bell playback failed:', error);
+  });
+}
+
 function shuffled(a){return [...a].sort(()=>Math.random()-.5)}function persist(){try{localStorage.setItem(storageKey,JSON.stringify([...solved]))}catch(e){}}
 function renderNav(){navGrid.innerHTML='';challenges.forEach((c,i)=>{const b=document.createElement('button');b.className='nav-btn'+(solved.has(i)?' done':'')+(current===i?' active':'')+(c.bonus?' bonus':'');b.textContent=c.bonus?'★':i+1;b.title=c.bonus?'Bonus location':(solved.has(i)?'Solved':'Location '+(i+1));b.setAttribute('aria-label',c.bonus?'Bonus location':`Location ${i+1}${solved.has(i)?', solved':''}`);b.onclick=()=>{current=i;render()};navGrid.appendChild(b)});const n=solved.size,p=Math.round(n/challenges.length*100);progressText.textContent=`${n} of ${challenges.length} locations solved`;progressPct.textContent=p+'%';progressFill.style.width=p+'%'}
 function render(){const c=challenges[current];locationPill.textContent=c.bonus?`🎁 BONUS LOCATION ${current+1} OF ${challenges.length}`:`🎁 LOCATION ${current+1} OF ${challenges.length}`;clueText.textContent=c.clue;wrongFeedback.classList.remove('show');correctFeedback.classList.remove('show');answers.innerHTML='';const choices=c.customChoices||[c.song,...c.choices];shuffled(choices).forEach((opt,i)=>{const b=document.createElement('button');b.className='answer';b.innerHTML=`<span class="letter">${String.fromCharCode(65+i)}</span><span>${escapeHtml(opt)}</span>`;b.onclick=()=>checkAnswer(opt,b);answers.appendChild(b)});if(solved.has(current))revealSolved();renderNav();document.getElementById('gameLayout').style.display='grid';document.getElementById('finale').classList.remove('show')}
-function checkAnswer(option,button){if(option===challenges[current].song){solved.add(current);persist();revealSolved();renderNav();answers.querySelectorAll('button').forEach(b=>{b.disabled=true;if(b===button)b.classList.add('correct')});wrongFeedback.classList.remove('show');try{correctBell.currentTime=0;correctBell.play().catch(()=>{})}catch(e){}}else{button.classList.add('wrong');button.disabled=true;wrongFeedback.classList.add('show')}}
+
+function checkAnswer(option, button) {
+  if (option === challenges[current].song) {
+    solved.add(current);
+    persist();
+    revealSolved();
+    renderNav();
+
+    answers.querySelectorAll('button').forEach(b => {
+      b.disabled = true;
+      if (b === button) b.classList.add('correct');
+    });
+
+    wrongFeedback.classList.remove('show');
+
+    // Play bell immediately after the correct answer click
+    playCorrectBell();
+
+  } else {
+    button.classList.add('wrong');
+    button.disabled = true;
+    wrongFeedback.classList.add('show');
+  }
+}
+
 function revealSolved(){revealedSong.textContent=challenges[current].song;correctFeedback.classList.add('show');wrongFeedback.classList.remove('show');answers.querySelectorAll('button').forEach(b=>{b.disabled=true;if(b.textContent.slice(1).trim()===challenges[current].song)b.classList.add('correct')});nextBtn.textContent=solved.size===challenges.length?'See Your Finale 🎉':(current===challenges.length-1?'Find an Unsolved Location →':'Next Cubicle Location →')}
 function escapeHtml(s){return s.replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]))}
 nextBtn.onclick=()=>{if(solved.size===challenges.length){document.getElementById('gameLayout').style.display='none';document.getElementById('finale').classList.add('show')}else{let n=current+1;while(n<challenges.length&&solved.has(n))n++;if(n>=challenges.length)n=challenges.findIndex((_,i)=>!solved.has(i));if(n>=0){current=n;render()}}};document.getElementById('resetBtn').onclick=()=>{if(confirm('Reset all solved locations on this device?')){solved.clear();persist();current=0;render()}};document.getElementById('playAgainBtn').onclick=()=>{solved.clear();persist();current=0;render()};render();
