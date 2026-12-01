@@ -394,6 +394,15 @@
       text-decoration: none
     }
 
+    .playlist-qr {
+      display: block;
+      width: 100%;
+      max-width: 300px;
+      height: auto;
+      margin: 20px auto;
+      border-radius: 12px;
+    }
+
     .playlist-long {
       font-size: .82rem;
       overflow-wrap: anywhere;
@@ -582,16 +591,20 @@
         <h2>You Did It!</h2>
         <p>You solved all 27 Christmas song challenges!<br>Santa is impressed with your holiday knowledge!</p>
         <p class="confetti">❄️ ✨ 🎁 ✨ ❄️</p>
-        <div class="playlist-area">
-          <p>Santa is impressed with your holiday knowledge and has gifted you the HR Holiday Harmonies Playlist. Enjoy!
-          </p><a class="playlist-btn" href="https://bit.ly/48K63lh" target="_blank" rel="noopener noreferrer">🎧 Open
-            the HR Holiday Harmonies Playlist</a>
-          <div class="playlist-long">Direct Spotify link: <a
-              href="https://open.spotify.com/playlist/1i3gWEoBhu1cRqpztrFzX5?si=PwYxhE6DTVe9OWAplPvtEA&utm_source=copy-link&pi=ueGx8BXhTzObv&sci=spotify%3Acard-config%3A6btx7RozQMP3HlOfM3ZjUp"
-              target="_blank"
-              rel="noopener noreferrer">https://open.spotify.com/playlist/1i3gWEoBhu1cRqpztrFzX5?si=PwYxhE6DTVe9OWAplPvtEA&utm_source=copy-link&pi=ueGx8BXhTzObv&sci=spotify%3Acard-config%3A6btx7RozQMP3HlOfM3ZjUp</a>
+
+          <div class="playlist-area">
+            <p>Santa is impressed with your holiday knowledge and has gifted you the HR Holiday Harmonies Playlist. Enjoy!</p>
+
+            <h3>🎧 Scan to Listen!</h3>
+
+            <img
+              src="images/spotify-qr.png"
+              alt="QR code to open the HR Holiday Harmonies Spotify playlist"
+              class="playlist-qr">
+
+            <p><strong>Scan the QR code with your phone to open the playlist!</strong></p>
           </div>
-        </div>
+
         <button class="main-btn" id="playAgainBtn">Play Again</button>
       </section>
     </div>
@@ -695,7 +708,7 @@
       document.getElementById('startGameBtn').onclick=()=>{
         document.getElementById('welcomePage').style.display='none';
         document.getElementById('gameContent').style.display='block';
-        
+
   render();
 };
 
